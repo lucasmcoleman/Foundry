@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+### Fixed (CI, portability, repo layout)
+
+- CI has been red since 2026-10-22 from three independent failures:
+  `tests/test_llamacpp_arch_resolve.py` cloned and built llama.cpp on runners
+  (not hermetic) and then hit a missing output directory, so
+  `run_bf16_conversion` now creates the output directory; the
+  `_system_memory_gate` fallback test now blocks both import spellings of
+  `preflight`; the TRL collator test skips on TRL >= 1.x, where masking moved
+  into SFTTrainer dataset preparation (covered by the SFTTrainer batch test).
+- Hardcoded personal paths and LAN IPs replaced with env-var defaults:
+  `FOUNDRY_WIKITEXT_CORPUS`, `FOUNDRY_REAP_SRC` (default now `../reap/src`),
+  `FLYWHEEL_ROOT` (default now `../foundry-flywheel`), `FOUNDRY_ROCMFPX_ALT_SRC`,
+  `FOUNDRY_GRPO_SMOKE_MODEL`, `FOUNDRY_LD_LIBRARY_PATH`, `FOUNDRY_TEST_GGUF_DIR`,
+  `FOUNDRY_TEST_SOURCE_DIR`. The UI no longer ships LAN IPs/hostnames in its
+  default CORS origins; set `FOUNDRY_UI_ORIGINS` for non-loopback access.
+- Agent audit/handoff documents moved from the repo root to `docs/archive/`.
+- README documents installing MagicQuant (not on PyPI).
+
 ### Fixed (2026-09-11 Nex full-model retest)
 
 - Qwen BF16 conversion now checks the complete local safetensors inventory
