@@ -23,6 +23,8 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
+MagicQuant is not on PyPI; clone it next to this repo and install it editable with `git clone https://github.com/lucasmcoleman/MagicQuant ../MagicQuant && pip install -e ../MagicQuant`.
+
 ### Configure
 
 Create a `.env` file or set environment variables:
