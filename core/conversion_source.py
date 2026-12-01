@@ -174,6 +174,7 @@ def run_bf16_conversion(argv: list[str], cached: Path, policy: dict | None) -> N
     preserve_backup = False
     owned = set()
     try:
+        cached.parent.mkdir(parents=True, exist_ok=True)
         with pending.open("xb"):
             owned.add(pending)
         command = list(argv)

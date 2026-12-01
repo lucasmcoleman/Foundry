@@ -62,7 +62,11 @@ def test_gate_defaults_to_safe_when_preflight_module_unimportable(monkeypatch):
     real_import = builtins.__import__
 
     def blocked_import(name, *args, **kwargs):
-        if name == "preflight":
+        # The code under test falls back to ``from core import preflight``
+        # when ``import preflight`` fails; block that spelling too, otherwise
+        # the real (host-memory-dependent) gate runs.
+        if name == "preflight" or (name == "core" and "preflight" in (args[2] if len(args) > 2 and args[2] else ())) \
+                or name == "core.preflight":
             raise ImportError("simulated")
         return real_import(name, *args, **kwargs)
 

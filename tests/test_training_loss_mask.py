@@ -1,5 +1,7 @@
 """Real TRL label regression using a local tokenizer, with no model download."""
 
+import inspect
+
 import pytest
 
 pytest.importorskip("torch")
@@ -27,6 +29,12 @@ def tokenizer():
     return tok
 
 
+@pytest.mark.skipif(
+    "completion_only_loss" not in inspect.signature(DataCollatorForLanguageModeling).parameters,
+    reason="TRL >= 1.x folds completion_mask into labels during dataset preparation "
+           "(the collator no longer takes completion_only_loss); that path is covered "
+           "by test_sft_trainer_preserves_masks_in_actual_training_batch",
+)
 def test_actual_trl_collator_masks_every_nonassistant_turn(tokenizer):
     messages = [
         {"role": "system", "content": "policy"},

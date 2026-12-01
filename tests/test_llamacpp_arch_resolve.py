@@ -308,6 +308,9 @@ def test_run_skips_re_resolve_when_source_never_becomes_a_gguf(tmp_path, monkeyp
         return None  # llama.cpp unavailable
 
     monkeypatch.setattr(entry, "find_llamacpp", fake_find_llamacpp)
+    # Hermetic: "llama.cpp unavailable" must not trigger ensure_llamacpp's
+    # real git clone + cmake build (it did on CI runners without ~/llama.cpp).
+    monkeypatch.setattr(entry, "ensure_llamacpp", lambda hint="": entry.find_llamacpp(hint))
 
     src_dir = tmp_path / "merged_model"
     src_dir.mkdir()
