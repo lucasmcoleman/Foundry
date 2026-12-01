@@ -77,7 +77,7 @@ The UI's `do_magicquant()` adds `MagicQuant` to `sys.path` before importing. The
 
 **Status**: RESOLVED
 
-The venv symlink skeleton has been replaced with a self-contained venv. See DEPLOY_SUMMARY.md for details.
+The venv symlink skeleton has been replaced with a self-contained venv. See [docs/archive/DEPLOY_SUMMARY.md](docs/archive/DEPLOY_SUMMARY.md) for details.
 
 ### Key packages used by Foundry
 Core: `torch`, `transformers`, `peft`, `trl`, `datasets`, `bitsandbytes`, `accelerate`, `safetensors`, `huggingface_hub`
