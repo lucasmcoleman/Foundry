@@ -42,7 +42,7 @@ HOST="${RGPU_HOST:-lucas-pc}"
 DISTRO="${RGPU_DISTRO:-Debian}"
 LLAMA="${RGPU_LLAMA:-/opt/llama.cpp/build/bin}"
 CACHE="${RGPU_CACHE:-/opt/gguf-cache}"
-EVAL="${RGPU_EVAL:-/server/ai/wikitext/wikitext-2-raw/wiki.test.raw}"
+EVAL="${RGPU_EVAL:-${FOUNDRY_WIKITEXT_CORPUS:-data/wikitext-2-raw/wiki.test.raw}}"
 SAFETY=0.88          # usable fraction of VRAM: driver + KV + compute buffers
 
 die() { echo "remote-gpu-run: $*" >&2; exit 1; }

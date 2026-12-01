@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import re
 import sys
@@ -194,7 +195,8 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=20260804)
     ap.add_argument("--zeroclaw", default="data/zeroclaw_training_data.jsonl",
                     help="local agentic traces; transcoded into the agentic bucket")
-    ap.add_argument("--eval-corpus", default="/server/ai/wikitext/wikitext-2-raw/wiki.test.raw",
+    ap.add_argument("--eval-corpus", default=os.environ.get("FOUNDRY_WIKITEXT_CORPUS",
+                                           "data/wikitext-2-raw/wiki.test.raw"),
                     help="PPL eval text; the corpus is checked to be disjoint from it")
     ap.add_argument("--verify-template", default="Qwen/Qwen3.6-35B-A3B",
                     help="render samples through this model's real chat template ('' to skip)")

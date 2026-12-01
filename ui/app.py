@@ -97,15 +97,10 @@ app = FastAPI(title="Foundry")
 # cookie-based auth, which this app doesn't use.
 #
 # Origins come from FOUNDRY_UI_ORIGINS (comma-separated) when set, else a
-# built-in list covering loopback + this box's LAN addresses/hostname on the
-# UI port. Extend FOUNDRY_UI_ORIGINS if the box gets a new LAN IP.
+# built-in loopback list. Set FOUNDRY_UI_ORIGINS to add LAN addresses/hostnames.
 _UI_PORT = os.environ.get("FOUNDRY_UI_PORT", "7865")
 _default_origins = [
     f"http://localhost:{_UI_PORT}", f"http://127.0.0.1:{_UI_PORT}",
-    f"http://192.168.0.29:{_UI_PORT}",      # eno1 (static LAN)
-    f"http://192.168.0.194:{_UI_PORT}",     # wlp195s0 (dynamic LAN)
-    f"http://masterserver:{_UI_PORT}",      # hostname
-    f"http://masterserver.local:{_UI_PORT}",
 ]
 _env_origins = os.environ.get("FOUNDRY_UI_ORIGINS", "")
 ALLOWED_ORIGINS = (
@@ -153,7 +148,7 @@ VENV_PYTHON = _resolve_venv_python()
 # foundry-flywheel is a sibling repo that composes Foundry + foundry_gym +
 # veredict + MagicQuant + did-it-help into one gated improvement iteration.
 # It is imported/run READ-ONLY as a library; the UI never edits its tree.
-FLYWHEEL_ROOT = Path(os.environ.get("FLYWHEEL_ROOT", "/server/programming/foundry-flywheel"))
+FLYWHEEL_ROOT = Path(os.environ.get("FLYWHEEL_ROOT", str(Path(__file__).resolve().parent.parent.parent / "foundry-flywheel")))
 
 
 def _resolve_flywheel_python() -> str:

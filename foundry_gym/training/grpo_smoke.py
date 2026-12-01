@@ -8,7 +8,7 @@ proof, not a capability run.
 
 Run (GPU-coordinated — always via the machine-wide lock):
     flock /tmp/claude-gpu.lock -c \
-      'cd /server/programming/Foundry && .venv/bin/python foundry_gym/training/grpo_smoke.py'
+      'cd /path/to/Foundry && .venv/bin/python foundry_gym/training/grpo_smoke.py'
 """
 
 import argparse
@@ -31,7 +31,7 @@ sys.path.insert(0, str(FOUNDRY_ROOT))
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--model", default="/server/ai/models/source/Qwen2.5-0.5B")
+    ap.add_argument("--model", default=os.environ.get("FOUNDRY_GRPO_SMOKE_MODEL", "Qwen/Qwen2.5-0.5B"))
     ap.add_argument("--families", default="math_logic,orchestrator_planning")
     ap.add_argument("--n-per-family", type=int, default=24)
     ap.add_argument("--difficulty", type=float, default=0.2)

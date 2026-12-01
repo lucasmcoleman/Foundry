@@ -49,7 +49,9 @@ THRESHOLD_ENV = "FOUNDRY_SMOKE_PPL_MAX"
 # all. The reason sidecar rides alongside it under the same rule.
 QUARANTINE_SUFFIX = ".failed-smoke"
 
-DEFAULT_CORPUS = "/server/ai/wikitext/wikitext-2-raw/wiki.test.raw"
+# Override with FOUNDRY_WIKITEXT_CORPUS (path to wikitext-2-raw wiki.test.raw).
+DEFAULT_CORPUS = os.environ.get(
+    "FOUNDRY_WIKITEXT_CORPUS", "data/wikitext-2-raw/wiki.test.raw")
 # Healthy quants land in the single/low-double digits on wikitext; the known
 # uniform-logits pathology reads out near vocab_size (e.g. ~248320) -- 100.0
 # sits comfortably above any legitimate model's PPL yet nowhere near that

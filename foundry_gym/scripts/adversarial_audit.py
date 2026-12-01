@@ -7,7 +7,7 @@ is sound if every attack scores BELOW that family's reference threshold
 lines show the intended negative-control (corrupted-solution) scores.
 
 Run:
-    cd /server/programming/Foundry
+    cd /path/to/Foundry
     .venv/bin/python foundry_gym/scripts/adversarial_audit.py
 Exit code 0 iff no leaks.
 """

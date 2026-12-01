@@ -168,7 +168,11 @@ else
   fi
 fi
 
-[[ -n "$LOGFILE" ]] || LOGFILE="/server/programming/Foundry/output/_model_runs/${NAME}.log"
+# Optional LD_LIBRARY_PATH override for the detached unit (FOUNDRY_LD_LIBRARY_PATH).
+LD_PROP=()
+[[ -z "${FOUNDRY_LD_LIBRARY_PATH:-}" ]] || LD_PROP=( "--property=Environment=LD_LIBRARY_PATH=${FOUNDRY_LD_LIBRARY_PATH}" )
+
+[[ -n "$LOGFILE" ]] || LOGFILE="${FOUNDRY_OUTPUT_DIR:-$PWD/output}/_model_runs/${NAME}.log"
 mkdir -p "$(dirname "$LOGFILE")"
 
 echo "run-model-detached: unit=$UNIT mem=$MEM avail=${avail_gib}GiB log=$LOGFILE"
@@ -218,7 +222,7 @@ sudo -n systemd-run \
   "${EXTRA[@]}" \
   --property=OOMPolicy=stop \
   --property=WorkingDirectory="$PWD" \
-  --property=Environment=LD_LIBRARY_PATH=/home/lucas/lib-override \
+  "${LD_PROP[@]}" \
   --property=StandardOutput="append:$LOGFILE" \
   --property=StandardError="append:$LOGFILE" \
   --uid=lucas \

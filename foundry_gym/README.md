@@ -99,7 +99,7 @@ Every verifier was adversarially attacked; exploits and fixes are documented in
 Reproduce the guarantees:
 
 ```bash
-cd /server/programming/Foundry
+cd /path/to/Foundry
 .venv/bin/python -m pytest foundry_gym/ -q                 # 177 tests
 .venv/bin/python foundry_gym/scripts/adversarial_audit.py  # 21 attacks, 0 leaks
 .venv/bin/python foundry_gym/scripts/demo_soundness.py --n 100   # 0 violations
@@ -115,11 +115,11 @@ writes 100 scored sample tasks/family to `samples/*.jsonl`.
 ```bash
 # GPU-coordinated (other agents may share the box):
 flock /tmp/claude-gpu.lock -c \
-  'cd /server/programming/Foundry && .venv/bin/python foundry_gym/training/grpo_smoke.py'
+  'cd /path/to/Foundry && .venv/bin/python foundry_gym/training/grpo_smoke.py'
 ```
 
 Loads a small **safetensors HF checkpoint** (default
-`/server/ai/models/source/Qwen2.5-0.5B` — a GGUF or a served endpoint has no
+`Qwen/Qwen2.5-0.5B`; override with `FOUNDRY_GRPO_SMOKE_MODEL` — a GGUF or a served endpoint has no
 trainable weights and cannot be the policy), builds a mixed-family dataset, and
 runs a few LoRA GRPO steps to prove the loop end-to-end. Writes a LoRA adapter +
 `smoke_summary.json` to `output/gym_grpo_smoke/`. (Rewards are mostly 0 for the

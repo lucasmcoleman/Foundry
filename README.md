@@ -156,8 +156,15 @@ All settings can be configured via environment variables with `FOUNDRY_` prefix 
 | `FOUNDRY_UI_PORT` | `7865` | Web UI port |
 | `FOUNDRY_CONFIG_PATH` | `~/.foundry/config.json` | Writable UI settings file |
 | `FOUNDRY_WORK_DIR` | Checkout root or installed working directory | UI job/data root |
-| `FOUNDRY_UI_ORIGINS` | Local host origins | Comma-separated allowed browser origins |
+| `FOUNDRY_UI_ORIGINS` | `localhost` + `127.0.0.1` on the UI port | Comma-separated allowed browser origins |
 | `FOUNDRY_DEVICE` | `cuda:0` | GPU device |
+| `FOUNDRY_WIKITEXT_CORPUS` | `data/wikitext-2-raw/wiki.test.raw` | wikitext-2 test text for PPL smoke/eval (`core/ppl_smoke.py`, `tools/build_qat_corpus.py`, `scripts/remote-gpu-run.sh`) |
+| `FOUNDRY_REAP_SRC` | `../reap/src` (sibling of the checkout) | REAP source tree |
+| `FLYWHEEL_ROOT` | `../foundry-flywheel` (sibling of the checkout) | foundry-flywheel repo used by the UI |
+| `FOUNDRY_ROCMFPX_ALT_SRC` | (empty) | Extra ROCmFPX source/build dir searched after `ROCMFPX_PATH` |
+| `FOUNDRY_GRPO_SMOKE_MODEL` | `Qwen/Qwen2.5-0.5B` | Policy checkpoint for `foundry_gym/training/grpo_smoke.py` |
+| `FOUNDRY_LD_LIBRARY_PATH` | (unset) | `LD_LIBRARY_PATH` set on units started by `scripts/run-model-detached.sh` |
+| `FOUNDRY_TEST_GGUF_DIR`, `FOUNDRY_TEST_SOURCE_DIR` | `output/...`, `models/...` | Model dirs used by `tests/test_pipeline.sh` |
 | `HF_TOKEN` | (env/file) | HuggingFace token |
 
 ## Pipeline Stages

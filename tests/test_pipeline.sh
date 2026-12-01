@@ -20,8 +20,8 @@ set -euo pipefail
 PIPELINE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VENV_DIR="${PIPELINE_DIR}/.venv"
 MAGICQUANT_DIR="${PIPELINE_DIR}/MagicQuant"
-GGUF_DIR="/server/ai/models/lmcoleman/Huihui-Qwen3.5-9B-Claude-4.6-Opus-abliterated"
-SOURCE_DIR="/server/ai/models/source/Huihui-Qwen3.5-9B-Claude-4.6-Opus-abliterated"
+GGUF_DIR="${FOUNDRY_TEST_GGUF_DIR:-${PIPELINE_DIR}/output/Huihui-Qwen3.5-9B-Claude-4.6-Opus-abliterated}"
+SOURCE_DIR="${FOUNDRY_TEST_SOURCE_DIR:-${PIPELINE_DIR}/models/Huihui-Qwen3.5-9B-Claude-4.6-Opus-abliterated}"
 LMSTUDIO_URL="http://localhost:1234"
 
 # Parse flags

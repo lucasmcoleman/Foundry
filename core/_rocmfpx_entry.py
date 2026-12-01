@@ -544,9 +544,9 @@ def find_rocmfpx(hint: str = "") -> str | None:
         os.environ.get("ROCMFPX_PATH", ""),
         str(Path.home() / "ROCmFPX"),
         "./ROCmFPX",
-        # This box's known ROCmFP4-focused sibling build -- only usable if it
-        # happens to carry the full FP3/FP6/FP8 family too.
-        "/server/ai/strix-halo-club/engines/rocmfp4-llama-src",
+        # Optional extra ROCmFP4-focused sibling build (FOUNDRY_ROCMFPX_ALT_SRC);
+        # only usable if it carries the full FP3/FP6/FP8 family too.
+        os.environ.get("FOUNDRY_ROCMFPX_ALT_SRC", ""),
     ]
     for p in candidates:
         if not p:

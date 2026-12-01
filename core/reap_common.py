@@ -153,7 +153,7 @@ def warn_if_reap_supported_archs_stale(model_util_module=None) -> None:
 warn_if_reap_supported_archs_stale()
 
 # Default location of the REAP source tree. Overridable via FOUNDRY_REAP_SRC.
-DEFAULT_REAP_SRC = "/server/programming/reap/src"
+DEFAULT_REAP_SRC = str(Path(__file__).resolve().parent.parent.parent / "reap" / "src")
 
 # Heavy optional REAP deps stubbed out at subprocess startup so importing
 # ``reap.prune`` doesn't drag in vllm/lm_eval/etc. (whose pinned versions would
